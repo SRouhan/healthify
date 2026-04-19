@@ -1,0 +1,262 @@
+.screen-log {
+  display: flex;
+  gap: 32px;
+  max-width: 1100px;
+}
+
+.screen-log-left {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.screen-log-right {
+  flex: 1;
+}
+
+.screen-log-left h1 {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.screen-form-card {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.screen-form-card h2 {
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.screen-form-card .form-group label {
+  color: #a0aec0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.screen-form-card .form-group input,
+.screen-form-card .form-group select {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  width: 100%;
+}
+
+.screen-form-card .form-group input:focus,
+.screen-form-card .form-group select:focus {
+  border-color: #667eea;
+}
+
+.screen-form-card .form-group select option {
+  background-color: #1a1a2e;
+  color: #ffffff;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.screen-add-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.screen-add-btn:hover {
+  opacity: 0.9;
+}
+
+/* Right Side */
+.screen-stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.screen-stat-card {
+  flex: 1;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.screen-stat-card .stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 4px;
+}
+
+.screen-stat-card .stat-label {
+  font-size: 0.8rem;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.category-section {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.category-section h2 {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.category-bar-item {
+  margin-bottom: 16px;
+}
+
+.category-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.category-bar-label {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-bar-time {
+  font-size: 0.85rem;
+  color: #a0aec0;
+}
+
+.progress-bar-bg {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.5s ease;
+}
+
+.entries-section {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.entries-section h2 {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.screen-entry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.screen-entry-item:last-child {
+  border-bottom: none;
+}
+
+.screen-entry-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.screen-entry-emoji {
+  font-size: 1.4rem;
+}
+
+.screen-entry-info h3 {
+  color: #ffffff;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.screen-entry-info p {
+  color: #a0aec0;
+  font-size: 0.8rem;
+}
+
+.screen-entry-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.screen-entry-time {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.screen-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #4a5568;
+  transition: color 0.2s;
+}
+
+.screen-delete-btn:hover {
+  color: #fc8181;
+}
+
+.screen-empty {
+  text-align: center;
+  padding: 32px;
+  color: #a0aec0;
+}
+
+.page-subtitle {
+  color: var(--text-light);
+  margin-bottom: 0;
+}

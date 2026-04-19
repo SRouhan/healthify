@@ -1,0 +1,273 @@
+.exercise-log {
+  display: flex;
+  gap: 32px;
+  max-width: 1100px;
+}
+
+.exercise-log-left {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.exercise-log-right {
+  flex: 1;
+}
+
+.exercise-log-left h1 {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.exercise-form-card {
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.exercise-form-card h2 {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.intensity-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.intensity-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  color: var(--text-light);
+}
+
+.intensity-btn.low.active {
+  border-color: #48bb78;
+  background-color: #f0fff4;
+  color: #276749;
+}
+
+.intensity-btn.medium.active {
+  border-color: #ed8936;
+  background-color: #fffaf0;
+  color: #c05621;
+}
+
+.intensity-btn.high.active {
+  border-color: #fc8181;
+  background-color: #fff5f5;
+  color: #c53030;
+}
+
+.exercise-add-btn {
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+  font-weight: 600;
+}
+
+.exercise-add-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Right side */
+.exercise-stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.exercise-stat-card {
+  flex: 1;
+  background-color: var(--white);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-top: 4px solid var(--primary);
+}
+
+.exercise-stat-card .stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.exercise-stat-card .stat-label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.exercise-entries h2 {
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.exercise-card {
+  background-color: var(--white);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid var(--primary);
+  position: relative;
+}
+
+.exercise-card.low {
+  border-left-color: #48bb78;
+}
+
+.exercise-card.medium {
+  border-left-color: #ed8936;
+}
+
+.exercise-card.high {
+  border-left-color: #fc8181;
+}
+
+.exercise-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.exercise-card-header h3 {
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.exercise-type-tag {
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.exercise-card-stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.exercise-card-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.exercise-card-stat .value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.exercise-card-stat .label {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.intensity-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.intensity-badge.low { color: #48bb78; }
+.intensity-badge.medium { color: #ed8936; }
+.intensity-badge.high { color: #fc8181; }
+
+.exercise-delete-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  transition: color 0.2s;
+}
+
+.exercise-delete-btn:hover {
+  color: red;
+}
+
+.exercise-empty {
+  text-align: center;
+  color: var(--text-light);
+  padding: 48px 32px;
+  background-color: var(--white);
+  border-radius: 16px;
+  border: 2px dashed var(--border);
+}

@@ -1,0 +1,10 @@
+.app-layout {
+  display: flex;
+}
+
+.app-content {
+  margin-left: 240px;
+  padding: 32px;
+  width: 100%;
+  min-height: 100vh;
+}
