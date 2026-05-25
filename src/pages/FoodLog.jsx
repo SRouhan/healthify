@@ -18,6 +18,9 @@ function FoodLog() {
     carbs: '',
     fat: ''
   })
+  const [search, setSearch] = useState('')
+  const [searchResults, setSearchResults] = useState([])
+  const [searching, setSearching] = useState(false)
 
   useEffect(() => {
     const saved = localStorage.getItem('healthify-food')
@@ -26,6 +29,44 @@ function FoodLog() {
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+  async function handleSearch(e) {
+    const query = e.target.value
+    setSearch(query)
+    if (query.length < 2) {
+      setSearchResults([])
+      return
+    }
+    setSearching(true)
+    try {
+      const res = await fetch(
+        `https://api.nal.usda.gov/fdc/v1/foods/search?query=${query}&pageSize=5&api_key=${import.meta.env.VITE_USDA_API_KEY}`
+      )
+      const data = await res.json()
+      setSearchResults(data.foods || [])
+    } catch (err) {
+      console.error('Search failed', err)
+    }
+    setSearching(false)
+  }
+
+  function handleSelectFood(food) {
+    const nutrients = food.foodNutrients
+    const get = (name) => {
+      const n = nutrients.find(n => n.nutrientName.includes(name))
+      return n ? Math.round(n.value) : ''
+    }
+    setForm({
+      ...form,
+      name: food.description,
+      calories: get('Energy'),
+      protein: get('Protein'),
+      carbs: get('Carbohydrate'),
+      fat: get('Total lipid')
+    })
+    setSearch('')
+    setSearchResults([])
   }
 
   function handleAdd() {
@@ -56,13 +97,43 @@ function FoodLog() {
 
       {/* Left Side - Form */}
       <div className="food-log-left">
-        <h1>🥗 Food Log</h1>
+        <h1>Food Log</h1>
         <p className="page-subtitle">Track what you eat every day</p>
 
         <div className="form-card">
           <h2>Add Food Entry</h2>
+
+          {/* Search Food */}
+          <div className="form-group" style={{ position: 'relative' }}>
+            <label>Search Food</label>
+            <input
+              type="text"
+              value={search}
+              onChange={handleSearch}
+              placeholder="e.g. Banana, Oatmeal..."
+            />
+            {searching && <p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Searching...</p>}
+            {searchResults.length > 0 && (
+              <div className="search-dropdown">
+                {searchResults.map(food => (
+                  <div
+                    key={food.fdcId}
+                    className="search-item"
+                    onClick={() => handleSelectFood(food)}
+                  >
+                    <span className="search-item-name">{food.description}</span>
+                    <span className="search-item-cal">
+                      {Math.round(food.foodNutrients.find(n => n.nutrientName.includes('Energy'))?.value || 0)} kcal
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Food Name */}
           <div className="form-group">
-            <label>Food Name</label>
+            <label>Food Name (auto filled or type manually)</label>
             <input
               type="text"
               name="name"
@@ -71,6 +142,7 @@ function FoodLog() {
               placeholder="e.g. Oatmeal"
             />
           </div>
+
           <div className="form-group">
             <label>Meal Type</label>
             <select name="meal" value={form.meal} onChange={handleChange}>
@@ -80,6 +152,7 @@ function FoodLog() {
               <option value="snack">Snack</option>
             </select>
           </div>
+
           <div className="form-group">
             <label>Calories</label>
             <input
@@ -90,6 +163,7 @@ function FoodLog() {
               placeholder="e.g. 350"
             />
           </div>
+
           <div className="form-row">
             <div className="form-group">
               <label>Protein (g)</label>
@@ -122,6 +196,7 @@ function FoodLog() {
               />
             </div>
           </div>
+
           <button className="add-btn" onClick={handleAdd}>+ Add Entry</button>
         </div>
       </div>
@@ -138,7 +213,7 @@ function FoodLog() {
         {todayEntries.length === 0 ? (
           <div className="empty-message">
             <p>No entries yet</p>
-            <p>Add your first meal to start your journal! 🍽️</p>
+            <p>Add your first meal to start your journal!</p>
           </div>
         ) : (
           <div className="timeline">

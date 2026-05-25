@@ -1,8 +1,25 @@
 import { useState, useEffect } from 'react'
 import './SleepLog.css'
 
-const qualityEmoji = ['😴', '😕', '😐', '😊', '🤩']
 const qualityLabel = ['Terrible', 'Poor', 'Okay', 'Good', 'Excellent']
+
+function getQualityColor(quality) {
+  if (quality <= 2) return '#fc8181'
+  if (quality === 3) return '#ed8936'
+  return '#68d391'
+}
+
+function getSleepHoursColor(hours) {
+  if (hours >= 6.5 && hours <= 8.5) return '#68d391'    // green - ideal (with buffer)
+  if ((hours >= 6 && hours < 6.5) || (hours > 8.5 && hours <= 9.5)) return '#ed8936'  // orange - okay
+  return '#fc8181'  // red - poor
+}
+
+function getSleepHoursLabel(hours) {
+  if (hours >= 6.5 && hours <= 8.5) return 'Ideal'
+  if ((hours >= 6 && hours < 6.5) || (hours > 8.5 && hours <= 9.5)) return 'Okay'
+  return 'Poor'
+}
 
 function calculateHours(sleepTime, wakeTime) {
   if (!sleepTime || !wakeTime) return null
@@ -58,7 +75,6 @@ function SleepLog() {
 
   const duration = calculateHours(form.sleepTime, form.wakeTime)
 
-  const todayEntries = entries.filter(e => e.date === new Date().toLocaleDateString())
   const avgSleep = entries.length > 0
     ? (entries.reduce((sum, e) => sum + e.duration.total, 0) / entries.length).toFixed(1)
     : 0
@@ -71,13 +87,13 @@ function SleepLog() {
 
       {/* Left Side - Form */}
       <div className="sleep-log-left">
-        <h1>😴 Sleep Log</h1>
+        <h1>Sleep Log</h1>
         <p className="page-subtitle" style={{ color: 'var(--text-light)', marginBottom: '0' }}>
           Track your sleep every night
         </p>
 
         <div className="sleep-form-card">
-          <h2>🌙 Log Sleep</h2>
+          <h2>Log Sleep</h2>
 
           <div className="form-row">
             <div className="form-group">
@@ -102,24 +118,10 @@ function SleepLog() {
 
           {duration && (
             <div className="duration-display">
-              🌙 {duration.hours}h {duration.minutes}m of sleep
+              {duration.hours}h {duration.minutes}m of sleep
             </div>
           )}
 
-          <div className="form-group">
-            <label>Sleep Quality</label>
-            <div className="quality-stars">
-              {qualityEmoji.map((emoji, index) => (
-                <button
-                  key={index}
-                  className={`star-btn ${form.quality >= index + 1 ? 'active' : ''}`}
-                  onClick={() => setForm({ ...form, quality: index + 1 })}
-                >
-                  {emoji}
-                </button>
-              ))}
-            </div>
-          </div>
 
           <div className="form-group">
             <label>Notes (optional)</label>
@@ -157,7 +159,6 @@ function SleepLog() {
           <h2>Recent Sleep</h2>
           {entries.length === 0 ? (
             <div className="sleep-empty">
-              <p>🌙</p>
               <p>No sleep logged yet</p>
               <p>Start tracking your sleep tonight!</p>
             </div>
@@ -165,18 +166,26 @@ function SleepLog() {
             entries.map(entry => (
               <div className="sleep-entry" key={entry.id}>
                 <div className="sleep-entry-left">
-                  <div className="sleep-entry-icon">
-                    {qualityEmoji[entry.quality - 1]}
-                  </div>
                   <div className="sleep-entry-info">
                     <h3>{entry.date}</h3>
                     <p>{entry.sleepTime} → {entry.wakeTime}</p>
+                    <div className="entry-quality-bar-bg">
+                      <div
+                        className="entry-quality-bar-fill"
+                        style={{
+                          width: `${Math.min((entry.duration.total / 10) * 100, 100)}%`,
+                          backgroundColor: getSleepHoursColor(entry.duration.total)
+                        }}
+                      />
+                    </div>
                     {entry.notes && <p style={{ marginTop: '4px', fontStyle: 'italic' }}>{entry.notes}</p>}
                   </div>
                 </div>
                 <div className="sleep-entry-right">
                   <span className="sleep-hours">{entry.duration.hours}h {entry.duration.minutes}m</span>
-                  <span className="sleep-quality">{qualityLabel[entry.quality - 1]}</span>
+                  <span className="sleep-quality" style={{ color: getSleepHoursColor(entry.duration.total) }}>
+                    {getSleepHoursLabel(entry.duration.total)}
+                  </span>
                   <button className="sleep-delete-btn" onClick={() => handleDelete(entry.id)}>🗑️</button>
                 </div>
               </div>

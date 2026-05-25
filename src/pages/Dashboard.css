@@ -107,11 +107,6 @@
   gap: 12px;
 }
 
-.breakdown-emoji {
-  font-size: 1.2rem;
-  width: 28px;
-}
-
 .breakdown-info {
   flex: 1;
 }
@@ -184,10 +179,6 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.quick-stat-card .stat-emoji {
-  font-size: 1.8rem;
 }
 
 .quick-stat-card .stat-value {

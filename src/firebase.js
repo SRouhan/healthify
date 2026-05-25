@@ -2,13 +2,13 @@ import { initializeApp } from "firebase/app"
 import { getAuth } from "firebase/auth"
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDU2g2lMLCOpeJp97W9v04QT7MmQdj_b5I",
-  authDomain: "healthify-af21f.firebaseapp.com",
-  projectId: "healthify-af21f",
-  storageBucket: "healthify-af21f.firebasestorage.app",
-  messagingSenderId: "400721900697",
-  appId: "1:400721900697:web:5ef6947fe3976efd9ef408",
-  measurementId: "G-72FP13R1FG"
+   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 }
 
 const app = initializeApp(firebaseConfig)

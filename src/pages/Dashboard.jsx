@@ -41,11 +41,12 @@ function calcSleepScore(entries, profile) {
   const hours = latest.duration.total
   const target = Number(profile.targetSleep) || 8
   const diff = Math.abs(hours - target)
-  if (diff < 0.5) return 100
-  if (diff < 1) return 80
-  if (diff < 1.5) return 60
-  if (diff < 2) return 40
-  return 20
+  if (diff === 0) return 100
+  if (diff <= 1) return 90
+  if (diff <= 2) return 70
+  if (diff <= 3) return 50
+  if (diff <= 4) return 30
+  return 10
 }
 
 function calcExerciseScore(entries) {
@@ -131,10 +132,10 @@ function Dashboard() {
   const message = messages[Math.floor(Math.random() * messages.length)]
 
   const breakdown = [
-    { name: 'Nutrition', emoji: '🥗', score: foodScore, color: '#68d391' },
-    { name: 'Sleep', emoji: '😴', score: sleepScore, color: '#a78bfa' },
-    { name: 'Exercise', emoji: '🏃', score: exerciseScore, color: '#63b3ed' },
-    { name: 'Screen Time', emoji: '📱', score: screenScore, color: '#fbd38d' }
+    { name: 'Nutrition', score: foodScore, color: '#68d391' },
+    { name: 'Sleep', score: sleepScore, color: '#a78bfa' },
+    { name: 'Exercise', score: exerciseScore, color: '#63b3ed' },
+    { name: 'Screen Time', score: screenScore, color: '#fbd38d' }
   ]
 
   const totalCalories = data.food.reduce((sum, e) => sum + Number(e.calories), 0)
@@ -145,13 +146,13 @@ function Dashboard() {
   return (
     <div className="dashboard">
       <div className="dashboard-header">
-        <h1>👋 {data.profile.name ? `Hello, ${data.profile.name}!` : 'Welcome to Healthify!'}</h1>
+        <h1> {data.profile.name ? `Hello, ${data.profile.name}!` : 'Welcome to Healthify!'}</h1>
         <p>{new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
       </div>
 
       {!hasAnyData && (
         <div className="no-data-banner">
-          <p>📊 No data logged today yet!</p>
+          <p> No data logged today yet!</p>
           <span>Start logging your food, sleep, exercise and screen time to see your health score.</span>
         </div>
       )}
@@ -194,32 +195,28 @@ function Dashboard() {
 
       {hasAnyData && (
         <div className="motivation-card">
-          <p>💬 {message}</p>
+          <p> {message}</p>
           <span>Based on your activity today</span>
         </div>
       )}
 
       <div className="quick-stats">
         <div className="quick-stat-card">
-          <span className="stat-emoji">🥗</span>
           <span className="stat-value">{totalCalories}</span>
           <span className="stat-label">Calories Today</span>
           <span className="stat-note">{data.food.length} meals logged</span>
         </div>
         <div className="quick-stat-card">
-          <span className="stat-emoji">😴</span>
           <span className="stat-value">{sleepHours}h</span>
           <span className="stat-label">Sleep Last Night</span>
           <span className="stat-note">{data.sleep.length > 0 ? `Quality: ${['Terrible','Poor','Okay','Good','Excellent'][data.sleep[0].quality - 1]}` : 'Not logged'}</span>
         </div>
         <div className="quick-stat-card">
-          <span className="stat-emoji">🏃</span>
           <span className="stat-value">{exerciseMins}m</span>
           <span className="stat-label">Exercise Today</span>
           <span className="stat-note">{data.exercise.length} workouts logged</span>
         </div>
         <div className="quick-stat-card">
-          <span className="stat-emoji">📱</span>
           <span className="stat-value">{Math.floor(screenMins / 60)}h {screenMins % 60}m</span>
           <span className="stat-label">Screen Time</span>
           <span className="stat-note">{data.screentime.length} apps logged</span>

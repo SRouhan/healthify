@@ -19,11 +19,12 @@ function calcSleepScore(entries, profile) {
   const hours = latest.duration.total
   const target = Number(profile.targetSleep) || 8
   const diff = Math.abs(hours - target)
-  if (diff < 0.5) return 100
-  if (diff < 1) return 80
-  if (diff < 1.5) return 60
-  if (diff < 2) return 40
-  return 20
+  if (diff === 0) return 100
+  if (diff <= 1) return 90
+  if (diff <= 2) return 70
+  if (diff <= 3) return 50
+  if (diff <= 4) return 30
+  return 10
 }
 
 function calcExerciseScore(entries) {
